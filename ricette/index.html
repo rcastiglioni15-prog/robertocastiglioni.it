@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ricette</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px;
+            line-height: 1.5;
+            color: #222;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+        }
+
+        .filtri {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        select {
+            padding: 6px;
+            font-size: 1rem;
+        }
+
+        details {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        td,
+        th {
+            border-bottom: 1px solid #eee;
+            padding: 4px;
+            text-align: left;
+        }
+
+        .meta {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Ricette</h1>
+    <div class="filtri">
+        <label>Proteina
+            <select id="filtro-proteina">
+                <option value="">Tutte</option>
+            </select>
+        </label>
+        <label>Carboidrato
+            <select id="filtro-carboidrato">
+                <option value="">Tutti</option>
+            </select>
+        </label>
+    </div>
+    <div id="lista"></div>
+
+    <script>
+        let ricette = [];
+
+        function riempiSelect(id, valori) {
+            const sel = document.getElementById(id);
+            [...new Set(valori)].sort().forEach(v => {
+                const o = document.createElement('option');
+                o.value = v;
+                o.textContent = v;
+                sel.appendChild(o);
+            });
+        }
+
+        function creaRicetta(r) {
+            const d = document.createElement('details');
+            const s = document.createElement('summary');
+            s.textContent = r.titolo;
+            d.appendChild(s);
+
+            const meta = document.createElement('p');
+            meta.className = 'meta';
+            meta.textContent = `Proteina: ${r.proteina} · Carboidrato: ${r.carboidrato} · Verdura: ${r.verdura}`;
+            d.appendChild(meta);
+
+            const tabella = document.createElement('table');
+            tabella.innerHTML = '<tr><th>Ingrediente</th><th>2 porzioni</th><th>4 porzioni</th></tr>';
+            r.ingredienti.forEach(i => {
+                const tr = document.createElement('tr');
+                [i.nome, i.p2, i.p4].forEach(t => {
+                    const td = document.createElement('td');
+                    td.textContent = t;
+                    tr.appendChild(td);
+                });
+                tabella.appendChild(tr);
+            });
+            d.appendChild(tabella);
+
+            const ol = document.createElement('ol');
+            r.procedura.forEach(p => {
+                const li = document.createElement('li');
+                li.textContent = p;
+                ol.appendChild(li);
+            });
+            d.appendChild(ol);
+
+            const cons = document.createElement('p');
+            cons.className = 'meta';
+            cons.textContent = 'Conservazione: ' + r.conservazione;
+            d.appendChild(cons);
+
+            return d;
+        }
+
+        function mostra() {
+            const p = document.getElementById('filtro-proteina').value;
+            const c = document.getElementById('filtro-carboidrato').value;
+            const lista = document.getElementById('lista');
+            lista.innerHTML = '';
+            ricette
+                .filter(r => (!p || r.proteina === p) && (!c || r.carboidrato === c))
+                .forEach(r => lista.appendChild(creaRicetta(r)));
+        }
+
+        fetch('ricette.json')
+            .then(r => r.json())
+            .then(dati => {
+                ricette = dati;
+                riempiSelect('filtro-proteina', dati.map(r => r.proteina));
+                riempiSelect('filtro-carboidrato', dati.map(r => r.carboidrato));
+                document.getElementById('filtro-proteina').onchange = mostra;
+                document.getElementById('filtro-carboidrato').onchange = mostra;
+                mostra();
+            });
+    </script>
+</body>
+
+</html>

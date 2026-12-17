@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Dojo dei Kana 🌊</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🌊 Dojo dei Kana 🌊</h1>
+        <p class="subtitle">稽古 (Keiko - Pratica)</p>
+
+        <div id="selection-screen">
+            <h2>Scegli le sillabe da praticare</h2>
+            <div class="kana-selection">
+                <fieldset>
+                    <legend>Hiragana ひらがな</legend>
+                    <label><input type="checkbox" value="h_a"> a, i, u, e, o</label>
+                    <label><input type="checkbox" value="h_ka"> ka, ki, ku, ke, ko</label>
+                    <label><input type="checkbox" value="h_sa"> sa, shi, su, se, so</label>
+                    <label><input type="checkbox" value="h_ta"> ta, chi, tsu, te, to</label>
+                    <label><input type="checkbox" value="h_na"> na, ni, nu, ne, no</label>
+                    <label><input type="checkbox" value="h_ha"> ha, hi, fu, he, ho</label>
+                    <label><input type="checkbox" value="h_ma"> ma, mi, mu, me, mo</label>
+                    <label><input type="checkbox" value="h_ya"> ya, yu, yo</label>
+                    <label><input type="checkbox" value="h_ra"> ra, ri, ru, re, ro</label>
+                    <label><input type="checkbox" value="h_wa"> wa, wo, n</label>
+                </fieldset>
+                <fieldset>
+                    <legend>Katakana カタカナ</legend>
+                    <label><input type="checkbox" value="k_a"> A, I, U, E, O</label>
+                    <label><input type="checkbox" value="k_ka"> KA, KI, KU, KE, KO</label>
+                    <label><input type="checkbox" value="k_sa"> SA, SHI, SU, SE, SO</label>
+                    <label><input type="checkbox" value="k_ta"> TA, CHI, TSU, TE, TO</label>
+                    <label><input type="checkbox" value="k_na"> NA, NI, NU, NE, NO</label>
+                    <label><input type="checkbox" value="k_ha"> HA, HI, FU, HE, HO</label>
+                    <label><input type="checkbox" value="k_ma"> MA, MI, MU, ME, MO</label>
+                    <label><input type="checkbox" value="k_ya"> YA, YU, YO</label>
+                    <label><input type="checkbox" value="k_ra"> RA, RI, RU, RE, RO</label>
+                    <label><input type="checkbox" value="k_wa"> WA, WO, N</label>
+                </fieldset>
+            </div>
+            
+            <div class="settings">
+                <label for="repetitions">Ripeti ogni sillaba:</label>
+                <select id="repetitions">
+                    <option value="1">1 volta</option>
+                    <option value="2">2 volte</option>
+                    <option value="3">3 volte</option>
+                    <option value="5">5 volte</option>
+                </select>
+            </div>
+
+            <button id="start-button" class="main-button">Inizia Pratica</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <p id="progress-text"></p>
+            <div id="character-display"></div>
+            
+            <div class="input-area">
+                <input type="text" id="answer-input" placeholder="Scrivi la sillaba..." autocomplete="off" autocapitalize="none">
+                <button id="check-button">Controlla</button>
+            </div>
+
+            <div id="feedback"></div>
+            <button id="back-to-selection-button" class="secondary-button">Torna alla selezione</button>
+        </div>
+
+        <div id="results-screen" class="hidden">
+            <h2>Pratica completata! 素晴らしい (Subarashii - Magnifico!)</h2>
+            <p id="score-text"></p>
+            <div id="mistakes-list"></div>
+            <button id="restart-button" class="main-button">Scegli altre sillabe</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

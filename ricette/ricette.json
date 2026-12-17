@@ -1,0 +1,57 @@
+[
+    {
+        "titolo": "Chili di tacchino",
+        "proteina": "tacchino",
+        "carboidrato": "riso",
+        "verdura": "peperone",
+        "ingredienti": [
+            {
+                "nome": "Tacchino macinato magro",
+                "p2": "350 g",
+                "p4": "700 g"
+            },
+            {
+                "nome": "Cipolla",
+                "p2": "1 piccola",
+                "p4": "2"
+            },
+            {
+                "nome": "Peperone cotto",
+                "p2": "1",
+                "p4": "2"
+            },
+            {
+                "nome": "Aglio",
+                "p2": "2 spicchi",
+                "p4": "4"
+            },
+            {
+                "nome": "Pelati in scatola",
+                "p2": "200 g",
+                "p4": "400 g"
+            },
+            {
+                "nome": "Fagioli neri cotti",
+                "p2": "150 g",
+                "p4": "300 g"
+            },
+            {
+                "nome": "Paprika affumicata",
+                "p2": "1 cucchiaino",
+                "p4": "2 cucchiaini"
+            },
+            {
+                "nome": "Olio extravergine",
+                "p2": "1 cucchiaio",
+                "p4": "2 cucchiai"
+            }
+        ],
+        "procedura": [
+            "Rosola il tacchino senza sovraffollare finché perde l'acqua e si colora.",
+            "Aggiungi cipolla e peperone, poi aglio e spezie.",
+            "Unisci i pelati e cuoci a fuoco basso per 35-40 minuti, aggiungendo un cucchiaio d'olio se si asciuga.",
+            "Unisci i fagioli nell'ultimo quarto d'ora."
+        ],
+        "conservazione": "frigo da confermare; freezer fino a 2 mesi (scelta personale)"
+    }
+]
