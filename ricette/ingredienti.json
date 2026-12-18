@@ -1,0 +1,86 @@
+[
+  {
+    "id": "cosce-pollo",
+    "nome": "Cosce di pollo con osso e pelle",
+    "unita": "g",
+    "reparto": "carne",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "tacchino-macinato",
+    "nome": "Tacchino macinato magro",
+    "unita": "g",
+    "reparto": "carne",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "pomodori-pelati",
+    "nome": "Pelati in scatola",
+    "unita": "g",
+    "reparto": "dispensa",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "fagioli-neri-cotti",
+    "nome": "Fagioli neri cotti",
+    "unita": "g",
+    "reparto": "legumi",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "cipolla",
+    "nome": "Cipolla",
+    "unita": "pz",
+    "reparto": "verdura",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "peperone",
+    "nome": "Peperone (cotto)",
+    "unita": "pz",
+    "reparto": "verdura",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "aglio",
+    "nome": "Spicchio d'aglio",
+    "unita": "pz",
+    "reparto": "verdura",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "chipotle-adobo",
+    "nome": "Chipotle in adobo",
+    "unita": "pz",
+    "reparto": "dispensa",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "paprika-affumicata",
+    "nome": "Paprika affumicata",
+    "unita": "g",
+    "reparto": "spezie",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "cumino",
+    "nome": "Cumino",
+    "unita": "g",
+    "reparto": "spezie",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "olio-extravergine",
+    "nome": "Olio extravergine d'oliva",
+    "unita": "ml",
+    "reparto": "dispensa",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  },
+  {
+    "id": "riso-basmati",
+    "nome": "Riso basmati secco",
+    "unita": "g",
+    "reparto": "cereali",
+    "nutrizione": { "kcal_100g": null, "proteine_100g": null }
+  }
+]

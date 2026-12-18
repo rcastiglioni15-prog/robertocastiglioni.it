@@ -1,159 +1,335 @@
 <!DOCTYPE html>
 <html lang="it">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
     <title>Ricette</title>
     <style>
-        body {
+        :root {
+            color-scheme: light;
             font-family: system-ui, sans-serif;
-            max-width: 720px;
+            color: #202820;
+            background: #f5f6f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 760px;
             margin: 0 auto;
-            padding: 16px;
+            padding: 24px 16px 40px;
             line-height: 1.5;
-            color: #222;
         }
 
         h1 {
-            font-size: 1.6rem;
+            margin: 0 0 4px;
+            font-size: clamp(1.8rem, 8vw, 2.4rem);
+            line-height: 1.15;
+        }
+
+        .introduzione {
+            margin: 0 0 24px;
+            color: #526052;
         }
 
         .filtri {
-            display: flex;
+            display: grid;
             gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
+        label {
+            display: grid;
+            gap: 6px;
+            font-weight: 650;
+        }
+
+        input,
         select {
-            padding: 6px;
-            font-size: 1rem;
-        }
-
-        details {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-        }
-
-        summary {
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 1.05rem;
-        }
-
-        table {
             width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid #aeb8ac;
+            border-radius: 10px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
         }
 
-        td,
-        th {
-            border-bottom: 1px solid #eee;
-            padding: 4px;
-            text-align: left;
+        input:focus,
+        select:focus,
+        a:focus-visible {
+            outline: 3px solid #2d6943;
+            outline-offset: 2px;
         }
 
-        .meta {
-            color: #666;
-            font-size: 0.9rem;
+        .risultati {
+            margin: 0 0 10px;
+            color: #526052;
+            font-size: 0.95rem;
+        }
+
+        .lista {
+            display: grid;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .scheda {
+            min-width: 0;
+        }
+
+        .link-preparazione {
+            display: block;
+            min-height: 96px;
+            padding: 16px;
+            border: 1px solid #d5dbd2;
+            border-radius: 14px;
+            background: #fff;
+            color: inherit;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgb(26 45 29 / 5%);
+        }
+
+        .link-preparazione:hover {
+            border-color: #66836a;
+            background: #fbfdf9;
+        }
+
+        .link-preparazione h2 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+            line-height: 1.3;
+        }
+
+        .proteine {
+            margin: 0;
+            color: #526052;
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 10px 6px 0 0;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e8efe5;
+            color: #31503a;
+            font-size: 0.88rem;
+        }
+
+        .messaggio {
+            padding: 14px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .errore {
+            color: #8b1e1e;
+        }
+
+        @media (min-width: 600px) {
+            body {
+                padding: 40px 24px 56px;
+            }
+
+            .filtri {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .filtri label:first-child {
+                grid-column: 1 / -1;
+            }
         }
     </style>
 </head>
-
 <body>
-    <h1>Ricette</h1>
-    <div class="filtri">
-        <label>Proteina
-            <select id="filtro-proteina">
-                <option value="">Tutte</option>
-            </select>
-        </label>
-        <label>Carboidrato
-            <select id="filtro-carboidrato">
-                <option value="">Tutti</option>
-            </select>
-        </label>
-    </div>
-    <div id="lista"></div>
+    <main>
+        <h1>Ricette</h1>
+        <p class="introduzione">Cerca una preparazione o usa i filtri per trovarla.</p>
+
+        <section class="filtri" aria-label="Ricerca e filtri">
+            <label for="ricerca">Cerca
+                <input id="ricerca" type="search" placeholder="Titolo, proteine, verdure o ingredienti" autocomplete="off">
+            </label>
+            <label for="filtro-proteina">Proteina
+                <select id="filtro-proteina">
+                    <option value="">Tutte</option>
+                </select>
+            </label>
+            <label for="filtro-carboidrato">Carboidrato
+                <select id="filtro-carboidrato">
+                    <option value="">Tutti</option>
+                </select>
+            </label>
+            <label for="filtro-tag">Tag
+                <select id="filtro-tag">
+                    <option value="">Tutti</option>
+                </select>
+            </label>
+        </section>
+
+        <p id="conteggio" class="risultati" aria-live="polite"></p>
+        <p id="messaggio" class="messaggio" role="status" hidden></p>
+        <ul id="lista" class="lista"></ul>
+    </main>
 
     <script>
-        let ricette = [];
+        const preparazioni = [];
+        const ingredientiPerId = new Map();
+        const campiFiltro = [
+            ["filtro-proteina", "proteine"],
+            ["filtro-carboidrato", "carboidrati"],
+            ["filtro-tag", "tag"],
+        ];
+        const ricerca = document.getElementById("ricerca");
+        const lista = document.getElementById("lista");
+        const conteggio = document.getElementById("conteggio");
+        const messaggio = document.getElementById("messaggio");
 
-        function riempiSelect(id, valori) {
-            const sel = document.getElementById(id);
-            [...new Set(valori)].sort().forEach(v => {
-                const o = document.createElement('option');
-                o.value = v;
-                o.textContent = v;
-                sel.appendChild(o);
-            });
+        function normalizza(testo) {
+            return String(testo)
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLocaleLowerCase("it");
         }
 
-        function creaRicetta(r) {
-            const d = document.createElement('details');
-            const s = document.createElement('summary');
-            s.textContent = r.titolo;
-            d.appendChild(s);
+        function valoriUnici(valori) {
+            return [...new Set(valori.filter((valore) => typeof valore === "string" && valore.trim()))]
+                .sort((a, b) => a.localeCompare(b, "it"));
+        }
 
-            const meta = document.createElement('p');
-            meta.className = 'meta';
-            meta.textContent = `Proteina: ${r.proteina} · Carboidrato: ${r.carboidrato} · Verdura: ${r.verdura}`;
-            d.appendChild(meta);
+        function popolaFiltro(id, valori) {
+            const select = document.getElementById(id);
+            for (const valore of valoriUnici(valori)) {
+                const opzione = document.createElement("option");
+                opzione.value = valore;
+                opzione.textContent = valore;
+                select.appendChild(opzione);
+            }
+        }
 
-            const tabella = document.createElement('table');
-            tabella.innerHTML = '<tr><th>Ingrediente</th><th>2 porzioni</th><th>4 porzioni</th></tr>';
-            r.ingredienti.forEach(i => {
-                const tr = document.createElement('tr');
-                [i.nome, i.p2, i.p4].forEach(t => {
-                    const td = document.createElement('td');
-                    td.textContent = t;
-                    tr.appendChild(td);
+        function contieneFiltro(preparazione, campo, selezione) {
+            return !selezione || (Array.isArray(preparazione[campo]) && preparazione[campo].includes(selezione));
+        }
+
+        function corrispondeRicerca(preparazione, testo) {
+            if (!testo) return true;
+
+            const terminiIngredienti = (Array.isArray(preparazione.ingredienti) ? preparazione.ingredienti : [])
+                .flatMap((ingrediente) => {
+                    const voce = ingredientiPerId.get(ingrediente.id);
+                    return [ingrediente.id, voce?.nome ?? ""];
                 });
-                tabella.appendChild(tr);
-            });
-            d.appendChild(tabella);
+            const campi = [
+                preparazione.titolo,
+                ...(preparazione.proteine ?? []),
+                ...(preparazione.verdure ?? []),
+                ...terminiIngredienti,
+            ];
 
-            const ol = document.createElement('ol');
-            r.procedura.forEach(p => {
-                const li = document.createElement('li');
-                li.textContent = p;
-                ol.appendChild(li);
-            });
-            d.appendChild(ol);
-
-            const cons = document.createElement('p');
-            cons.className = 'meta';
-            cons.textContent = 'Conservazione: ' + r.conservazione;
-            d.appendChild(cons);
-
-            return d;
+            return normalizza(campi.join(" ")).includes(testo);
         }
 
-        function mostra() {
-            const p = document.getElementById('filtro-proteina').value;
-            const c = document.getElementById('filtro-carboidrato').value;
-            const lista = document.getElementById('lista');
-            lista.innerHTML = '';
-            ricette
-                .filter(r => (!p || r.proteina === p) && (!c || r.carboidrato === c))
-                .forEach(r => lista.appendChild(creaRicetta(r)));
+        function creaScheda(preparazione) {
+            const elemento = document.createElement("li");
+            elemento.className = "scheda";
+
+            const link = document.createElement("a");
+            link.className = "link-preparazione";
+            link.href = `preparazione.html?id=${encodeURIComponent(preparazione.id)}`;
+
+            const titolo = document.createElement("h2");
+            titolo.textContent = preparazione.titolo;
+            link.appendChild(titolo);
+
+            const proteine = document.createElement("p");
+            proteine.className = "proteine";
+            const valoriProteine = Array.isArray(preparazione.proteine) ? preparazione.proteine : [];
+            proteine.textContent = `Proteine: ${valoriProteine.length ? valoriProteine.join(", ") : "non specificate"}`;
+            link.appendChild(proteine);
+
+            for (const valore of Array.isArray(preparazione.tag) ? preparazione.tag : []) {
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                tag.textContent = valore;
+                link.appendChild(tag);
+            }
+
+            elemento.appendChild(link);
+            return elemento;
         }
 
-        fetch('ricette.json')
-            .then(r => r.json())
-            .then(dati => {
-                ricette = dati;
-                riempiSelect('filtro-proteina', dati.map(r => r.proteina));
-                riempiSelect('filtro-carboidrato', dati.map(r => r.carboidrato));
-                document.getElementById('filtro-proteina').onchange = mostra;
-                document.getElementById('filtro-carboidrato').onchange = mostra;
-                mostra();
-            });
+        function mostraPreparazioni() {
+            const selezioni = campiFiltro.map(([id]) => document.getElementById(id).value);
+            const testoRicerca = normalizza(ricerca.value.trim());
+            const risultati = preparazioni.filter((preparazione) =>
+                campiFiltro.every(([, campo], indice) => contieneFiltro(preparazione, campo, selezioni[indice])) &&
+                corrispondeRicerca(preparazione, testoRicerca)
+            );
+
+            lista.replaceChildren(...risultati.map(creaScheda));
+            conteggio.textContent = `${risultati.length} ${risultati.length === 1 ? "preparazione trovata" : "preparazioni trovate"}`;
+
+            if (risultati.length === 0) {
+                const vuoto = document.createElement("li");
+                vuoto.className = "messaggio";
+                vuoto.textContent = "Nessuna preparazione corrisponde alla ricerca.";
+                lista.appendChild(vuoto);
+            }
+        }
+
+        async function caricaDati() {
+            const [rispostaPreparazioni, rispostaIngredienti] = await Promise.all([
+                fetch("preparazioni.json"),
+                fetch("ingredienti.json"),
+            ]);
+
+            if (!rispostaPreparazioni.ok) {
+                throw new Error(`preparazioni.json: errore HTTP ${rispostaPreparazioni.status}`);
+            }
+            if (!rispostaIngredienti.ok) {
+                throw new Error(`ingredienti.json: errore HTTP ${rispostaIngredienti.status}`);
+            }
+
+            const [datiPreparazioni, datiIngredienti] = await Promise.all([
+                rispostaPreparazioni.json(),
+                rispostaIngredienti.json(),
+            ]);
+
+            if (!Array.isArray(datiPreparazioni) || !Array.isArray(datiIngredienti)) {
+                throw new Error("I file JSON devono contenere un array.");
+            }
+
+            preparazioni.push(...datiPreparazioni);
+            for (const ingrediente of datiIngredienti) {
+                if (typeof ingrediente.id === "string") {
+                    ingredientiPerId.set(ingrediente.id, ingrediente);
+                }
+            }
+
+            for (const [id, campo] of campiFiltro) {
+                popolaFiltro(id, preparazioni.flatMap((preparazione) =>
+                    Array.isArray(preparazione[campo]) ? preparazione[campo] : []
+                ));
+            }
+
+            ricerca.addEventListener("input", mostraPreparazioni);
+            for (const [id] of campiFiltro) {
+                document.getElementById(id).addEventListener("change", mostraPreparazioni);
+            }
+            mostraPreparazioni();
+        }
+
+        caricaDati().catch((errore) => {
+            messaggio.hidden = false;
+            messaggio.classList.add("errore");
+            messaggio.textContent = `Impossibile caricare le ricette: ${errore.message}`;
+        });
     </script>
 </body>
-
 </html>

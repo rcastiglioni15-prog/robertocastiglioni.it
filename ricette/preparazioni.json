@@ -1,0 +1,65 @@
+[
+  {
+    "id": "tinga-di-pollo",
+    "tipo": "preparazione",
+    "titolo": "Tinga di pollo",
+    "proteine": ["pollo"],
+    "carboidrati": [],
+    "verdure": ["cipolla", "aglio"],
+    "tag": ["messicano", "freezer-ok"],
+    "porzioni": 2,
+    "stato_dosi": "bozza da verificare",
+    "ingredienti": [
+      { "id": "cosce-pollo", "quantita": 400, "unita": "g" },
+      { "id": "pomodori-pelati", "quantita": 200, "unita": "g" },
+      { "id": "chipotle-adobo", "quantita": 1, "unita": "pz" },
+      { "id": "cipolla", "quantita": 1, "unita": "pz" },
+      { "id": "aglio", "quantita": 2, "unita": "pz" },
+      { "id": "olio-extravergine", "quantita": 10, "unita": "ml" }
+    ],
+    "procedura": [
+      "Rosola il pollo con la pelle a fuoco medio finché si dora, poi giralo.",
+      "Aggiungi cipolla e aglio tritati e falli appassire nel grasso.",
+      "Unisci i pelati e il chipotle con un po' di adobo.",
+      "Cuoci coperto a fuoco basso per 40-60 minuti, finché la carne si sfilaccia.",
+      "Sfilaccia il pollo con due forchette e rimescola nella salsa."
+    ],
+    "conservazione": {
+      "frigo": { "giorni": 3, "stato": "da confermare" },
+      "freezer": { "mesi": 2, "stato": "da confermare" }
+    },
+    "nutrizione": { "kcal_porzione": null, "proteine_porzione_g": null }
+  },
+  {
+    "id": "chili-di-tacchino",
+    "tipo": "preparazione",
+    "titolo": "Chili di tacchino",
+    "proteine": ["tacchino"],
+    "carboidrati": ["riso"],
+    "verdure": ["cipolla", "peperone", "aglio"],
+    "tag": ["messicano", "freezer-ok"],
+    "porzioni": 2,
+    "stato_dosi": "da doc v3",
+    "ingredienti": [
+      { "id": "tacchino-macinato", "quantita": 350, "unita": "g" },
+      { "id": "cipolla", "quantita": 1, "unita": "pz" },
+      { "id": "peperone", "quantita": 1, "unita": "pz" },
+      { "id": "aglio", "quantita": 2, "unita": "pz" },
+      { "id": "pomodori-pelati", "quantita": 200, "unita": "g" },
+      { "id": "fagioli-neri-cotti", "quantita": 150, "unita": "g" },
+      { "id": "paprika-affumicata", "quantita": 2, "unita": "g" },
+      { "id": "olio-extravergine", "quantita": 10, "unita": "ml" }
+    ],
+    "procedura": [
+      "Rosola il tacchino senza sovraffollare finché perde l'acqua e si colora.",
+      "Aggiungi cipolla e peperone, poi aglio e spezie.",
+      "Unisci i pelati e cuoci a fuoco basso per 35-40 minuti, aggiungendo un cucchiaio d'olio se si asciuga.",
+      "Unisci i fagioli nell'ultimo quarto d'ora."
+    ],
+    "conservazione": {
+      "frigo": { "giorni": null, "stato": "da confermare" },
+      "freezer": { "mesi": 2, "stato": "da confermare" }
+    },
+    "nutrizione": { "kcal_porzione": null, "proteine_porzione_g": null }
+  }
+]

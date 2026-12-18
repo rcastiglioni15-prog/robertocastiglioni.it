@@ -1,0 +1,22 @@
+[
+  {
+    "id": "tinga-riso-basmati",
+    "tipo": "abbinamento",
+    "titolo": "Tinga di pollo con riso basmati",
+    "componenti": [
+      { "ref": "tinga-di-pollo", "porzione": { "valore": 1, "unita": "porzioni" } },
+      { "ref": "riso-basmati", "porzione": { "valore": 75, "unita": "g" } }
+    ],
+    "note": "Riso cotto nel cuociriso, modalità riso."
+  },
+  {
+    "id": "chili-riso-mais",
+    "tipo": "abbinamento",
+    "titolo": "Chili di tacchino con riso e mais",
+    "componenti": [
+      { "ref": "chili-di-tacchino", "porzione": { "valore": 1, "unita": "porzioni" } },
+      { "ref": "riso-basmati", "porzione": { "valore": 75, "unita": "g" } }
+    ],
+    "note": ""
+  }
+]

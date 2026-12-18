@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "valida": "node scripts/valida-ricette.mjs"
+  }
+}

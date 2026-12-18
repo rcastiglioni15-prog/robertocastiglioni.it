@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>Preparazione | Ricette</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, sans-serif;
+            color: #202820;
+            background: #f5f6f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            line-height: 1.55;
+        }
+
+        a {
+            color: #31503a;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #2d6943;
+            outline-offset: 3px;
+        }
+
+        .indietro {
+            display: inline-block;
+            min-height: 44px;
+            padding: 9px 0;
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        h1 {
+            margin: 8px 0 12px;
+            font-size: clamp(1.9rem, 8vw, 2.6rem);
+            line-height: 1.12;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.45rem;
+        }
+
+        .riepilogo {
+            margin-bottom: 24px;
+            color: #435143;
+            font-size: 1.05rem;
+        }
+
+        .riepilogo p {
+            margin: 5px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 6px 6px 0 0;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e8efe5;
+            color: #31503a;
+            font-size: 0.95rem;
+        }
+
+        section {
+            margin-top: 24px;
+        }
+
+        .intestazione-ingredienti {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px 12px;
+        }
+
+        .intestazione-ingredienti p {
+            margin: 0 0 12px;
+            color: #526052;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            min-height: 52px;
+            margin: 0 0 12px;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 12px;
+            background: #315b3b;
+            color: #fff;
+            font: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #254a2e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 1.05rem;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e3e8e1;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: #435143;
+            font-size: 0.95rem;
+        }
+
+        th:last-child,
+        td:last-child {
+            width: 34%;
+            white-space: nowrap;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .procedura {
+            padding-left: 1.5rem;
+        }
+
+        .procedura li {
+            padding-left: 4px;
+            margin-bottom: 18px;
+            font-size: 1.15rem;
+            line-height: 1.65;
+        }
+
+        .conservazione p {
+            margin: 8px 0;
+            font-size: 1.05rem;
+        }
+
+        .messaggio {
+            padding: 16px;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 1.05rem;
+        }
+
+        .errore {
+            color: #8b1e1e;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (min-width: 600px) {
+            body {
+                padding: 28px 24px 56px;
+            }
+
+            button {
+                width: auto;
+                min-width: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="indietro" href="index.html">← Tutte le preparazioni</a>
+        <div id="errore" class="messaggio errore" role="alert" hidden></div>
+        <article id="contenuto" hidden>
+            <header>
+                <h1 id="titolo"></h1>
+                <div id="riepilogo" class="riepilogo"></div>
+            </header>
+
+            <section aria-labelledby="titolo-ingredienti">
+                <div class="intestazione-ingredienti">
+                    <h2 id="titolo-ingredienti">Ingredienti</h2>
+                    <p id="porzioni"></p>
+                </div>
+                <button id="raddoppia" type="button" aria-pressed="false">Ingredienti per 4 porzioni</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Ingrediente</th>
+                            <th id="intestazione-quantita" scope="col">Quantità</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ingredienti"></tbody>
+                </table>
+            </section>
+
+            <section aria-labelledby="titolo-procedura">
+                <h2 id="titolo-procedura">Procedura</h2>
+                <ol id="procedura" class="procedura"></ol>
+            </section>
+
+            <section class="conservazione" aria-labelledby="titolo-conservazione">
+                <h2 id="titolo-conservazione">Conservazione</h2>
+                <p id="frigo"></p>
+                <p id="freezer"></p>
+            </section>
+        </article>
+    </main>
+
+    <script>
+        const errore = document.getElementById("errore");
+        const contenuto = document.getElementById("contenuto");
+        const corpoIngredienti = document.getElementById("ingredienti");
+        const bottoneRaddoppia = document.getElementById("raddoppia");
+        const intestazioneQuantita = document.getElementById("intestazione-quantita");
+        let preparazione;
+        let ingredientiPerId;
+        let quantitaRaddoppiate = false;
+
+        function mostraElenco(elemento, valori) {
+            const testo = Array.isArray(valori) && valori.length ? valori.join(", ") : "Non specificate";
+            const riga = document.createElement("p");
+            riga.textContent = testo;
+            elemento.appendChild(riga);
+        }
+
+        function formattaQuantita(valore) {
+            if (typeof valore !== "number" || !Number.isFinite(valore)) {
+                return String(valore ?? "—");
+            }
+            return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 }).format(valore);
+        }
+
+        function mostraIngredienti() {
+            const moltiplicatore = quantitaRaddoppiate ? 4 / preparazione.porzioni : 1;
+            corpoIngredienti.replaceChildren();
+
+            for (const ingrediente of preparazione.ingredienti) {
+                const voceCatalogo = ingredientiPerId.get(ingrediente.id);
+                const riga = document.createElement("tr");
+                const nome = document.createElement("td");
+                const quantita = document.createElement("td");
+
+                nome.textContent = voceCatalogo?.nome ?? ingrediente.id;
+                quantita.textContent = `${formattaQuantita(ingrediente.quantita * moltiplicatore)} ${voceCatalogo?.unita ?? "—"}`;
+                riga.append(nome, quantita);
+                corpoIngredienti.appendChild(riga);
+            }
+
+            intestazioneQuantita.textContent = quantitaRaddoppiate
+                ? "Quantità per 4 porzioni"
+                : `Quantità per ${preparazione.porzioni} porzioni`;
+            bottoneRaddoppia.textContent = quantitaRaddoppiate
+                ? "Mostra quantità originali"
+                : "Ingredienti per 4 porzioni";
+            bottoneRaddoppia.setAttribute("aria-pressed", String(quantitaRaddoppiate));
+        }
+
+        function descriviConservazione(tipo, dato, unita) {
+            const durata = dato && Number.isFinite(dato[unita])
+                ? `${dato[unita]} ${unita === "giorni" ? (dato[unita] === 1 ? "giorno" : "giorni") : (dato[unita] === 1 ? "mese" : "mesi")}`
+                : null;
+            const stato = typeof dato?.stato === "string" && dato.stato.trim()
+                ? dato.stato
+                : "da confermare";
+            return durata
+                ? `${tipo}: ${durata} — stato: ${stato}`
+                : `${tipo}: ${stato}`;
+        }
+
+        function mostraPreparazione() {
+            document.title = `${preparazione.titolo} | Ricette`;
+            document.getElementById("titolo").textContent = preparazione.titolo;
+
+            const riepilogo = document.getElementById("riepilogo");
+            mostraElenco(riepilogo, [`Proteine: ${(preparazione.proteine ?? []).join(", ") || "Non specificate"}`]);
+            mostraElenco(riepilogo, [`Verdure: ${(preparazione.verdure ?? []).join(", ") || "Non specificate"}`]);
+
+            for (const valore of Array.isArray(preparazione.tag) ? preparazione.tag : []) {
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                tag.textContent = valore;
+                riepilogo.appendChild(tag);
+            }
+
+            document.getElementById("porzioni").textContent = `${preparazione.porzioni} porzioni`;
+            document.getElementById("frigo").textContent = descriviConservazione(
+                "Frigo",
+                preparazione.conservazione?.frigo,
+                "giorni",
+            );
+            document.getElementById("freezer").textContent = descriviConservazione(
+                "Freezer",
+                preparazione.conservazione?.freezer,
+                "mesi",
+            );
+
+            const procedura = document.getElementById("procedura");
+            for (const passaggio of preparazione.procedura) {
+                const voce = document.createElement("li");
+                voce.textContent = passaggio;
+                procedura.appendChild(voce);
+            }
+
+            bottoneRaddoppia.addEventListener("click", () => {
+                quantitaRaddoppiate = !quantitaRaddoppiate;
+                mostraIngredienti();
+            });
+            mostraIngredienti();
+            contenuto.hidden = false;
+        }
+
+        async function caricaPreparazione() {
+            const id = new URLSearchParams(window.location.search).get("id");
+            if (!id) {
+                throw new Error("Nell'indirizzo manca l'identificativo della preparazione.");
+            }
+
+            const [rispostaPreparazioni, rispostaIngredienti] = await Promise.all([
+                fetch("preparazioni.json"),
+                fetch("ingredienti.json"),
+            ]);
+            if (!rispostaPreparazioni.ok) {
+                throw new Error(`preparazioni.json: errore HTTP ${rispostaPreparazioni.status}`);
+            }
+            if (!rispostaIngredienti.ok) {
+                throw new Error(`ingredienti.json: errore HTTP ${rispostaIngredienti.status}`);
+            }
+
+            const [preparazioni, ingredienti] = await Promise.all([
+                rispostaPreparazioni.json(),
+                rispostaIngredienti.json(),
+            ]);
+            if (!Array.isArray(preparazioni) || !Array.isArray(ingredienti)) {
+                throw new Error("I file JSON devono contenere un array.");
+            }
+
+            preparazione = preparazioni.find((elemento) => elemento.id === id);
+            if (!preparazione) {
+                throw new Error("La preparazione richiesta non esiste.");
+            }
+            ingredientiPerId = new Map(
+                ingredienti
+                    .filter((ingrediente) => typeof ingrediente.id === "string")
+                    .map((ingrediente) => [ingrediente.id, ingrediente]),
+            );
+
+            mostraPreparazione();
+        }
+
+        caricaPreparazione().catch((problema) => {
+            errore.textContent = `Impossibile caricare la preparazione: ${problema.message}`;
+            errore.hidden = false;
+        });
+    </script>
+</body>
+</html>
